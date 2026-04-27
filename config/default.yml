@@ -2,10 +2,135 @@
 # Default configuration for rubocop-temporalio cops.
 # All cops are enabled by default unless noted otherwise.
 
+Temporalio/ActivityHeartbeat:
+  Description: >-
+    Checks that Temporal activity `execute` methods call `heartbeat` at least once.
+    Disabled by default; enable for long-running activities.
+  Enabled: false
+  Safe: true
+  VersionAdded: "0.1"
+
+Temporalio/ActivityMissingExecute:
+  Description: >-
+    Checks that Temporal activity classes define an `execute` instance method.
+    The SDK raises `NotImplementedError` at runtime if it is missing.
+  Enabled: true
+  Safe: true
+  VersionAdded: "0.1"
+
+Temporalio/ActivitySingleArgument:
+  Description: >-
+    Checks that Temporal activity `execute` methods take a single argument.
+    Multiple positional arguments can break callers when parameters need to change.
+  Enabled: false
+  Safe: true
+  VersionAdded: "0.1"
+
+Temporalio/ActivityTimeoutRequired:
+  Description: >-
+    Checks that `execute_activity` and `execute_local_activity` calls include
+    `schedule_to_close_timeout` or `start_to_close_timeout`. The SDK raises
+    a runtime error if neither is present.
+  Enabled: true
+  Safe: true
+  VersionAdded: "0.1"
+
+Temporalio/NoKeywordArgumentsInExecute:
+  Description: >-
+    Checks that `execute` methods on Temporal workflow and activity classes do not
+    use keyword arguments. The SDK raises an error at worker registration if they do.
+  Enabled: true
+  Safe: true
+  VersionAdded: "0.1"
+
+Temporalio/NoManualCanceledError:
+  Description: >-
+    Checks for manual `raise Temporalio::Error::CanceledError` calls.
+    CanceledError is a platform lifecycle event and must not be raised by user code.
+  Enabled: true
+  Safe: true
+  VersionAdded: "0.1"
+
+Temporalio/NoWorkflowVersionSuffix:
+  Description: >-
+    Checks for Temporal workflow class names with version suffixes (e.g. V2, Version3).
+    Use `Temporalio::Workflow.patched` / `deprecate_patch` for versioning instead.
+  Enabled: true
+  Safe: true
+  VersionAdded: "0.1"
+
+Temporalio/PayloadCodecNoMutation:
+  Description: >-
+    Checks that `encode` and `decode` in PayloadCodec subclasses do not mutate
+    existing payloads. These methods must return new payload instances.
+  Enabled: true
+  Safe: true
+  VersionAdded: "0.1"
+
+Temporalio/QueryHandlerNoSideEffects:
+  Description: >-
+    Checks that `workflow_query`-decorated methods in Temporal workflow classes
+    do not mutate instance variables. Query handlers must be read-only.
+  Enabled: true
+  Safe: true
+  VersionAdded: "0.1"
+
+Temporalio/WaitForHandlersBeforeReturn:
+  Description: >-
+    Checks that workflow `execute` methods call `all_handlers_finished?` before
+    returning when signal or update handlers are defined.
+  Enabled: true
+  Safe: true
+  VersionAdded: "0.1"
+
+Temporalio/WorkflowIllegalCall:
+  Description: >-
+    Checks for non-deterministic or illegal calls inside Temporal workflow definitions.
+    Configurable via ForbiddenCalls. The Temporal SDK raises on these calls at runtime.
+  Enabled: true
+  Safe: true
+  VersionAdded: "0.1"
+  ForbiddenCalls:
+    Thread:
+      - new
+      - start
+      - fork
+    Process:
+      - fork
+      - exec
+      - spawn
+      - abort
+    Kernel:
+      - fork
+      - exec
+      - system
+      - spawn
+    GC: all
+    Timeout: all
+    Logger:
+      - new
+
+Temporalio/WorkflowMissingExecute:
+  Description: >-
+    Checks that Temporal workflow classes define an `execute` instance method.
+    The SDK raises `NotImplementedError` at runtime if it is missing.
+  Enabled: true
+  Safe: true
+  VersionAdded: "0.1"
+
 Temporalio/WorkflowNoKernelSleep:
   Description: >-
     Checks for `sleep` or `Kernel.sleep` inside Temporal workflow definitions.
     Use `Temporalio::Workflow.sleep` instead to preserve determinism.
+  Enabled: true
+  Safe: true
+  SafeAutoCorrect: true
+  VersionAdded: "0.1"
+
+Temporalio/WorkflowNoRandom:
+  Description: >-
+    Checks for `rand`, `Random.rand`, or `SecureRandom.*` inside Temporal workflow
+    definitions. These are non-deterministic. Use `Temporalio::Workflow.random` instead.
   Enabled: true
   Safe: true
   SafeAutoCorrect: true
@@ -18,4 +143,12 @@ Temporalio/WorkflowNoTimeNow:
   Enabled: true
   Safe: true
   SafeAutoCorrect: true
+  VersionAdded: "0.1"
+
+Temporalio/WorkflowRaiseApplicationError:
+  Description: >-
+    Checks for raise calls inside workflow rescue blocks that raise a non-ApplicationError.
+    Only `Temporalio::Error::ApplicationError` intentionally fails a workflow.
+  Enabled: true
+  Safe: false
   VersionAdded: "0.1"
