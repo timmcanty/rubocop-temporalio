@@ -1,3 +1,21 @@
 ---
 # Default configuration for rubocop-temporalio cops.
 # All cops are enabled by default unless noted otherwise.
+
+Temporalio/WorkflowNoKernelSleep:
+  Description: >-
+    Checks for `sleep` or `Kernel.sleep` inside Temporal workflow definitions.
+    Use `Temporalio::Workflow.sleep` instead to preserve determinism.
+  Enabled: true
+  Safe: true
+  SafeAutoCorrect: true
+  VersionAdded: "0.1"
+
+Temporalio/WorkflowNoTimeNow:
+  Description: >-
+    Checks for `Time.now`, `Time.new` (no args), or `DateTime.now` inside
+    Temporal workflow definitions. Use `Temporalio::Workflow.now` instead.
+  Enabled: true
+  Safe: true
+  SafeAutoCorrect: true
+  VersionAdded: "0.1"
