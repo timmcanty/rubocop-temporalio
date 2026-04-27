@@ -1,3 +1,30 @@
 ---
 # Default configuration for rubocop-temporalio cops.
 # All cops are enabled by default unless noted otherwise.
+
+Temporalio/WorkflowIllegalCall:
+  Description: >-
+    Checks for non-deterministic or illegal calls inside Temporal workflow definitions.
+    Configurable via ForbiddenCalls. The Temporal SDK raises on these calls at runtime.
+  Enabled: true
+  Safe: true
+  VersionAdded: "0.1"
+  ForbiddenCalls:
+    Thread:
+      - new
+      - start
+      - fork
+    Process:
+      - fork
+      - exec
+      - spawn
+      - abort
+    Kernel:
+      - fork
+      - exec
+      - system
+      - spawn
+    GC: all
+    Timeout: all
+    Logger:
+      - new
