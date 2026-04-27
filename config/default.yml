@@ -1,3 +1,19 @@
 ---
 # Default configuration for rubocop-temporalio cops.
 # All cops are enabled by default unless noted otherwise.
+
+Temporalio/PayloadCodecNoMutation:
+  Description: >-
+    Checks that `encode` and `decode` in PayloadCodec subclasses do not mutate
+    existing payloads. These methods must return new payload instances.
+  Enabled: true
+  Safe: true
+  VersionAdded: "0.1"
+
+Temporalio/WaitForHandlersBeforeReturn:
+  Description: >-
+    Checks that workflow `execute` methods call `all_handlers_finished?` before
+    returning when signal or update handlers are defined.
+  Enabled: true
+  Safe: true
+  VersionAdded: "0.1"
