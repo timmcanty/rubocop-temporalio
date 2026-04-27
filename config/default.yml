@@ -1,3 +1,12 @@
 ---
 # Default configuration for rubocop-temporalio cops.
 # All cops are enabled by default unless noted otherwise.
+
+Temporalio/ActivityTimeoutRequired:
+  Description: >-
+    Checks that `execute_activity` and `execute_local_activity` calls include
+    `schedule_to_close_timeout` or `start_to_close_timeout`. The SDK raises
+    a runtime error if neither is present.
+  Enabled: true
+  Safe: true
+  VersionAdded: "0.1"
