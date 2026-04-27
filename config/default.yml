@@ -1,3 +1,27 @@
 ---
 # Default configuration for rubocop-temporalio cops.
 # All cops are enabled by default unless noted otherwise.
+
+Temporalio/WorkflowRaiseApplicationError:
+  Description: >-
+    Checks for raise calls inside workflow rescue blocks that raise a non-ApplicationError.
+    Only `Temporalio::Error::ApplicationError` intentionally fails a workflow.
+  Enabled: true
+  Safe: false
+  VersionAdded: "0.1"
+
+Temporalio/NoManualCanceledError:
+  Description: >-
+    Checks for manual `raise Temporalio::Error::CanceledError` calls.
+    CanceledError is a platform lifecycle event and must not be raised by user code.
+  Enabled: true
+  Safe: true
+  VersionAdded: "0.1"
+
+Temporalio/NoWorkflowVersionSuffix:
+  Description: >-
+    Checks for Temporal workflow class names with version suffixes (e.g. V2, Version3).
+    Use `Temporalio::Workflow.patched` / `deprecate_patch` for versioning instead.
+  Enabled: true
+  Safe: true
+  VersionAdded: "0.1"
