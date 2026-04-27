@@ -1,3 +1,19 @@
 ---
 # Default configuration for rubocop-temporalio cops.
 # All cops are enabled by default unless noted otherwise.
+
+Temporalio/QueryHandlerNoSideEffects:
+  Description: >-
+    Checks that `workflow_query`-decorated methods in Temporal workflow classes
+    do not mutate instance variables. Query handlers must be read-only.
+  Enabled: true
+  Safe: true
+  VersionAdded: "0.1"
+
+Temporalio/ActivityHeartbeat:
+  Description: >-
+    Checks that Temporal activity `execute` methods call `heartbeat` at least once.
+    Disabled by default; enable for long-running activities.
+  Enabled: false
+  Safe: true
+  VersionAdded: "0.1"
