@@ -1,3 +1,19 @@
 ---
 # Default configuration for rubocop-temporalio cops.
 # All cops are enabled by default unless noted otherwise.
+
+Temporalio/WorkflowMissingExecute:
+  Description: >-
+    Checks that Temporal workflow classes define an `execute` instance method.
+    The SDK raises `NotImplementedError` at runtime if it is missing.
+  Enabled: true
+  Safe: true
+  VersionAdded: "0.1"
+
+Temporalio/ActivityMissingExecute:
+  Description: >-
+    Checks that Temporal activity classes define an `execute` instance method.
+    The SDK raises `NotImplementedError` at runtime if it is missing.
+  Enabled: true
+  Safe: true
+  VersionAdded: "0.1"
