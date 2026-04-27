@@ -1,3 +1,19 @@
 ---
 # Default configuration for rubocop-temporalio cops.
 # All cops are enabled by default unless noted otherwise.
+
+Temporalio/NoKeywordArgumentsInExecute:
+  Description: >-
+    Checks that `execute` methods on Temporal workflow and activity classes do not
+    use keyword arguments. The SDK raises an error at worker registration if they do.
+  Enabled: true
+  Safe: true
+  VersionAdded: "0.1"
+
+Temporalio/ActivitySingleArgument:
+  Description: >-
+    Checks that Temporal activity `execute` methods take a single argument.
+    Multiple positional arguments can break callers when parameters need to change.
+  Enabled: false
+  Safe: true
+  VersionAdded: "0.1"
